@@ -1,0 +1,123 @@
+@charset "UTF-8";
+/* The site footer, the same on every page (homepage included). Markup: worker/src/index.ts siteFooterHtml(). */
+.si-band { height: 84px; background: #8a3a20 url("../images/warli-band_6815fd89.svg") repeat-x left center / auto 84px; }
+.si-foot {
+  --f-bg: #6f2e19; --f-ink: #f6e7da; --f-soft: #e4c8b6; --f-mute: #cfae99; --f-rule: rgba(255,255,255,.16);
+  --f-khadi: #f3eee4; --f-gold: #f3c66b;
+  background: var(--f-bg); color: var(--f-ink); font: 15px/1.6 "Hanken Grotesk", system-ui, sans-serif;
+  padding: 64px 0 36px; -webkit-font-smoothing: antialiased;
+}
+.si-foot .si-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
+.si-foot a { color: inherit; text-decoration: none !important; }
+.si-foot .si-fcols a { color: var(--f-soft) !important; }
+.si-foot .si-fcols a.si-fall { color: #fff !important; }
+.si-foot a:hover { color: #fff; }
+.si-foot a:focus-visible { outline: 2px solid var(--f-gold); outline-offset: 3px; border-radius: 2px; }
+
+/* brand and the one thing to do */
+.si-ftop { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; padding-bottom: 44px; border-bottom: 1px solid var(--f-rule); }
+.si-flock { display: inline-flex; align-items: center; gap: 12px; color: #fff; }
+.si-flock b { display: block; font-weight: 700; font-size: 24px; letter-spacing: -.02em; line-height: 1; }
+.si-flock small { display: block; font-size: 9.5px; letter-spacing: .22em; color: var(--f-gold); margin-top: 5px; font-weight: 700; }
+.si-flock svg { flex: none; }
+.si-fline { margin: 20px 0 0; max-width: 30em; font-family: "Newsreader", Georgia, serif; font-size: 22px; line-height: 1.4; color: #fff; }
+.si-fhi { margin: 12px 0 0; font-family: "Noto Serif Devanagari", "Nirmala UI", "Mangal", serif; font-size: 18px; color: var(--f-gold); }
+.si-fact { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; justify-self: end; }
+.si-fbtn { display: inline-flex; align-items: center; justify-content: center; background: var(--f-khadi); color: #1b1915 !important; font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 4px; transition: background .2s, transform .2s; }
+.si-fbtn:hover { background: #fff; transform: translateY(-1px); }
+.si-fmail { font-size: 15px; color: var(--f-soft); border-bottom: 1px solid rgba(243,198,107,.6); padding-bottom: 1px; }
+.si-flook { font-size: 15px; color: var(--f-soft); }
+
+/* links */
+.si-fcols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; padding: 40px 0 36px; }
+.si-fh { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0; list-style: none; cursor: default; }
+.si-fh::-webkit-details-marker { display: none; }
+.si-fh::before { content: ""; width: 14px; height: 2px; background: var(--f-gold); }
+.si-fcols ul { list-style: none; margin: 0; padding: 0; }
+.si-fcols li { padding: 4px 0; }
+.si-fcols a { color: var(--f-soft); font-size: 14.5px; }
+.si-fcols a.si-fall { color: #fff; font-weight: 600; }
+
+/* the small print */
+.si-fbase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 32px; padding-top: 22px; border-top: 1px solid var(--f-rule); font-size: 13px; line-height: 1.6; color: var(--f-mute); }
+.si-fbase p { margin: 0; }
+.si-fbase .si-fcopy { color: var(--f-soft); }
+
+@media (max-width: 980px) {
+  .si-ftop { grid-template-columns: 1fr; align-items: start; gap: 28px; }
+  .si-fact { justify-self: start; }
+  .si-fcols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .si-fbase { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .si-foot { padding: 44px 0 28px; }
+  .si-foot .si-wrap { padding: 0 20px; }
+  .si-fline { font-size: 19px; }
+  .si-fbtn { width: 100%; }
+  .si-fact { align-self: stretch; justify-self: stretch; }
+  .si-fcols { grid-template-columns: 1fr; gap: 0; padding: 18px 0 26px; }
+  .si-fcol { border-bottom: 1px solid var(--f-rule); }
+  .si-fh { margin: 0; padding: 15px 0; cursor: pointer; font-size: 15px; }
+  .si-fh::after { content: "+"; margin-left: auto; font-size: 22px; font-weight: 400; line-height: 1; color: var(--f-gold); }
+  .si-fcol[open] .si-fh::after { content: "−"; }
+  .si-fcol ul { columns: 2; column-gap: 18px; padding: 0 0 14px; }
+  .si-fcols li { padding: 4px 0; break-inside: avoid; }
+  .si-band { height: 64px; background-size: auto 64px; }
+}
+@media print { .si-band, .si-foot { display: none !important; } }
+
+/* Evidence Labs film cards (worker/src/index.ts filmCardHtml): above the footer on guides, state pages and the homepage,
+   and as a section on NGO profiles. Self-contained colours: the homepage does not load site.css. */
+.si-films { --fc-ink: #1b1915; --fc-ink2: #3f3a33; --fc-ink3: #6b645a; --fc-rule: #d6ccba; --fc-earth: #8a3a20; --fc-leaf: #2f6b4f;
+  background: #faf7f1; border-top: 1px solid var(--fc-rule); padding: 56px 0 60px; font: 15px/1.6 "Hanken Grotesk", system-ui, sans-serif; color: var(--fc-ink); }
+.si-films .si-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
+.si-films-in { --fc-ink: #1b1915; --fc-ink2: #3f3a33; --fc-ink3: #6b645a; --fc-rule: #d6ccba; --fc-earth: #8a3a20; --fc-leaf: #2f6b4f; }
+.si-films-k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--fc-earth); }
+.si-films-h { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -.015em; margin: 8px 0 6px; color: var(--fc-ink); }
+.si-films-sub { margin: 0 0 22px; color: var(--fc-ink2); max-width: 62ch; }
+.si-films-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.si-films-nav { display: flex; gap: 8px; flex: none; margin-bottom: 10px; }
+.si-films-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--fc-rule); background: #fff; color: var(--fc-ink); font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background .15s, color .15s, opacity .15s; }
+.si-films-arrow:hover:not(:disabled) { background: var(--fc-leaf); border-color: var(--fc-leaf); color: #fff; }
+.si-films-arrow:focus-visible { outline: 3px solid #e3a234; outline-offset: 2px; }
+.si-films-arrow:disabled { opacity: .35; cursor: default; }
+/* A sliding row: two films in view on wide screens, one and a peek of the next on phones; arrows move one film. */
+.si-films-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 10px; margin: 0 -2px; scrollbar-width: thin; }
+.si-films-track:focus-visible { outline: 3px solid #e3a234; outline-offset: 2px; }
+.si-films-track > .si-film { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; }
+.si-films-track.one > .si-film { flex-basis: min(640px, 100%); }
+.si-film { background: #fff; border: 1px solid var(--fc-rule); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.si-film:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(27, 25, 21, .1); }
+.si-film-player { position: relative; aspect-ratio: 16 / 9; background: #12201a; }
+.si-film-player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+.si-film-player img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.si-film-player button:hover img { transform: scale(1.03); }
+.si-film-player button:focus-visible { outline: 3px solid #e3a234; outline-offset: -3px; }
+.si-film-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 46px; margin: -23px 0 0 -32px; border-radius: 12px; background: rgba(27, 25, 21, .82); display: grid; place-items: center; transition: background .15s; }
+.si-film-play::after { content: ""; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.si-film-player button:hover .si-film-play, .si-film-player button:focus-visible .si-film-play { background: #c4302b; }
+.si-film-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.si-film-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.si-film-body h3 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.25; margin: 0 0 8px; color: var(--fc-ink); }
+.si-film-body p { margin: 0 0 12px; color: var(--fc-ink2); font-size: 15px; }
+.si-film-links { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+.si-film-links span { color: var(--fc-ink3); }
+.si-films a, .si-films-in .si-film-links a, .si-films-in .si-films-more a { color: var(--fc-leaf) !important; font-weight: 600; text-decoration: none !important; }
+.si-films a:hover, .si-films-in a:hover { text-decoration: underline !important; }
+.si-films-more { margin: 18px 0 0; font-size: 14px; color: var(--fc-ink3); }
+@media (max-width: 760px) {
+  .si-films { padding: 40px 0 44px; }
+  .si-films .si-wrap { padding: 0 18px; }
+  .si-films-track { gap: 14px; }
+  .si-films-track > .si-film { flex-basis: 86%; }
+  .si-films-arrow { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .si-film, .si-film-player img { transition: none; } .si-film:hover { transform: none; } .si-films-track { scroll-behavior: auto; } }
+/* Inside a guide or state article the films keep their own type: the article styles every h2 (top margin, left bar). */
+.si-films .si-films-h, .si-films-in .si-films-h { margin: 8px 0 6px !important; padding: 0 !important; border: 0 !important; }
+.si-films .si-films-h::before, .si-films .si-films-h::after, .si-films-in .si-films-h::before, .si-films-in .si-films-h::after { content: none !important; display: none !important; }
+.si-films .si-film-body h3, .si-films-in .si-film-body h3 { margin: 0 0 8px !important; padding: 0 !important; border: 0 !important; }
+.si-films .si-film-body h3::before, .si-films-in .si-film-body h3::before { content: none !important; display: none !important; }
+.article-body .si-films { margin: 36px 0; padding: 30px 0 32px; border: 1px solid var(--fc-rule); border-radius: 6px; }
+.article-body .si-films .si-wrap { padding: 0 24px; }
+@media (max-width: 760px) { .article-body .si-films { margin: 28px -4px; padding: 24px 0 26px; } .article-body .si-films .si-wrap { padding: 0 14px; } }

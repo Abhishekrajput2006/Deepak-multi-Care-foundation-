@@ -1,0 +1,226 @@
+/* Sampoorna site theme: the homepage's design on every other page.
+   The Worker adds this file last in <head>, with the shared header (offer strip + masthead) and footer
+   (Warli band + footer columns), so one file and one function restyle all pages.
+   Type: Newsreader (headings) + Hanken Grotesk (reading). Colour: khadi paper, warm ink, leaf green,
+   marigold as the one accent, Warli earth for the art. */
+
+html:root, html[data-aesthetic], html[data-aesthetic="editorial"] {
+  --khadi: #f3eee4; --khadi-2: #faf7f1; --khadi-3: #e7dfd0;
+  --si-ink: #1b1915; --si-ink-2: #3f3a33; --si-ink-3: #625c53; --si-rule: #d6ccba;
+  --marigold: #e3a234; --marigold-2: #f3c66b; --earth: #8a3a20; --earth-2: #6f2e19; --leaf: #2f6b4f;
+  --si-serif: "Newsreader", Georgia, serif; --si-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* the older page tokens, mapped onto the same palette */
+  --bg: #f3eee4; --bg-deep: #e7dfd0; --surface: #faf7f1; --surface-2: #efe8db;
+  --ink: #1b1915; --ink-1: #1b1915; --ink-2: #3f3a33; --ink-3: #625c53; --ink-mute: #8d857a;
+  --line: #d6ccba; --line-soft: #e4dccd;
+  --brand: #2f6b4f; --brand-soft: #3d7f60; --brand-pale: #a9c7b5;
+  --accent: #8a3a20; --accent-soft: #ecd3c4; --gold: #b8801c;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk", system-ui, sans-serif;
+  --headline-weight: 500; --headline-tracking: -.015em;
+  --r-md: 6px; --r-lg: 8px; --r-xl: 10px;
+  --shadow-sm: none; --shadow-md: 0 1px 0 rgba(27,25,21,.04); --shadow-lg: 0 18px 36px -24px rgba(60,25,10,.35);
+  /* names used by a few hand-built pages (privacy, all pages, 404) */
+  --text: #1b1915; --text-dim: #625c53; --text-muted: #625c53; --muted: #625c53; --font: "Hanken Grotesk", system-ui, sans-serif;
+  --border: #d6ccba; --card: #faf7f1; --card-bg: #faf7f1;
+}
+
+body.si-themed {
+  background: var(--khadi) !important; color: var(--si-ink);
+  font-family: var(--si-sans); -webkit-font-smoothing: antialiased; margin: 0 !important; padding: 0 !important;
+}
+body.si-themed .page-wrap { padding-left: 20px; padding-right: 20px; }
+body.si-themed .insights-article, body.si-themed .insights-index { padding-top: 56px; }
+body.si-themed h1, body.si-themed h2, body.si-themed h3 {
+  font-family: var(--si-serif); font-weight: 500; letter-spacing: -.015em; color: var(--si-ink); text-wrap: balance;
+}
+body.si-themed h4, body.si-themed h5 { font-family: var(--si-sans); color: var(--si-ink); }
+body.si-themed a { color: inherit; }
+body.si-themed p a:not([class]), body.si-themed li a:not([class]), body.si-themed td a:not([class]) {
+  color: var(--si-ink); text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+body.si-themed p a:not([class]):hover, body.si-themed li a:not([class]):hover { text-decoration-color: var(--si-ink); }
+body.si-themed .bg-layer, body.si-themed .reading-progress { display: none !important; }
+
+/* ---------------------------------------------------------------- shared header */
+.si-strip { background: var(--marigold); color: var(--si-ink); font: 14.5px/1.5 var(--si-sans); }
+.si-strip .si-wrap { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 42px; padding-top: 7px; padding-bottom: 7px; text-align: center; }
+.si-strip s { opacity: .65; }
+.si-strip a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid currentColor; color: inherit; }
+.si-strip .si-short { display: none; }
+.si-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
+.si-mast { position: sticky; top: 0; z-index: 60; background: rgba(243,238,228,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--si-rule); font-family: var(--si-sans); }
+.si-mast .si-wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.si-lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--si-ink); }
+.si-lockup b { font-weight: 700; font-size: 20px; letter-spacing: -.02em; line-height: 1; display: block; }
+.si-lockup small { display: block; font-size: 9px; letter-spacing: .2em; color: var(--leaf); margin-top: 4px; font-weight: 700; }
+.si-nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; }
+.si-nav a { text-decoration: none; color: var(--si-ink-2); }
+.si-nav a:hover, .si-nav a[aria-current="page"] { color: var(--si-ink); }
+.si-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--marigold); }
+.si-nav .si-cta { background: var(--si-ink); color: var(--khadi); padding: 10px 16px; border-radius: 4px; font-weight: 600; }
+.si-nav .si-cta:hover { background: var(--earth-2); color: var(--khadi); }
+
+/* shared footer: see /footer.css */
+
+/* the old per-template headers and footers, if any survive the Worker */
+body.si-themed .site-topnav, body.si-themed .site-nav-mobile, body.si-themed .landing-header,
+body.si-themed .insights-footer, body.si-themed .compliance-nav, body.si-themed .tool-nav,
+body.si-themed .scorecard-nav, body.si-themed .portal-nav { display: none !important; }
+
+/* ---------------------------------------------------------------- page openings */
+body.si-themed .compliance-header, body.si-themed .tool-header, body.si-themed .scorecard-header, body.si-themed .portal-header {
+  background: var(--khadi-2); color: var(--si-ink); text-align: left; padding: 64px max(32px, calc((100% - 1136px) / 2)) 44px; border-bottom: 1px solid var(--si-rule);
+}
+body.si-themed .compliance-header h1, body.si-themed .tool-header h1, body.si-themed .scorecard-header h1, body.si-themed .portal-header h1 {
+  font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 500; color: var(--si-ink); margin: 0 0 14px;
+}
+body.si-themed .compliance-header p, body.si-themed .tool-header p, body.si-themed .scorecard-header p, body.si-themed .portal-header p {
+  color: var(--si-ink-2); opacity: 1; margin: 0; max-width: 40em; font-size: 19px;
+}
+body.si-themed .compliance-header::before, body.si-themed .tool-header::before, body.si-themed .scorecard-header::before, body.si-themed .portal-header::before {
+  content: ""; display: block; width: 22px; height: 2px; background: var(--marigold); margin-bottom: 18px;
+}
+
+/* breadcrumbs, labels, meta: plain sans, no monospace */
+body.si-themed .insights-breadcrumb, body.si-themed .article-meta, body.si-themed .crumb {
+  font-family: var(--si-sans); font-size: 14px; letter-spacing: 0; color: var(--si-ink-3); text-transform: none;
+}
+body.si-themed .insights-breadcrumb a { text-decoration: none; }
+body.si-themed .article-category {
+  display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; border-radius: 0;
+  font-family: var(--si-sans); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--si-ink-2);
+}
+body.si-themed .article-category::before { content: ""; width: 22px; height: 2px; background: var(--marigold); }
+body.si-themed .article-header h1, body.si-themed .insights-index h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.04; }
+
+/* reading */
+body.si-themed .article-body { color: var(--si-ink-2); }
+body.si-themed .article-body h2 { color: var(--si-ink); font-weight: 500; }
+body.si-themed .article-body h3 { color: var(--si-ink); }
+body.si-themed .article-body strong { color: var(--si-ink); }
+body.si-themed .answer-box, body.si-themed .key-points, body.si-themed .key-takeaways, body.si-themed .callout {
+  background: var(--khadi-2); border: 0; border-left: 3px solid var(--marigold); border-radius: 0 6px 6px 0; color: var(--si-ink);
+}
+body.si-themed .answer-box { font-family: var(--si-serif); font-size: 20px; line-height: 1.5; }
+body.si-themed .key-points h2, body.si-themed .key-points h3, body.si-themed .key-points h4, body.si-themed .key-takeaways h3, body.si-themed .toc-title {
+  font-family: var(--si-sans); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--si-ink); }
+body.si-themed table { border-collapse: collapse; }
+body.si-themed th { font-family: var(--si-sans); font-weight: 700; color: var(--si-ink); background: var(--khadi-2); border-bottom: 2px solid var(--si-ink); }
+body.si-themed td { border-bottom: 1px solid var(--si-rule); }
+
+/* questions */
+body.si-themed .faq-item { border-color: var(--si-rule); background: transparent; }
+body.si-themed .faq-question, body.si-themed .faq-item summary { font-family: var(--si-serif); font-size: 20px; font-weight: 500; color: var(--si-ink); }
+
+/* cards on index pages */
+body.si-themed .insight-card, body.si-themed .sitemap-card, body.si-themed .card {
+  background: var(--khadi-2); border: 1px solid var(--si-rule); border-radius: 6px; box-shadow: none;
+}
+body.si-themed .insight-card:hover { border-color: var(--si-ink); transform: translateY(-2px); }
+
+/* buttons: ink on khadi, like the homepage */
+body.si-themed .cta-btn, body.si-themed .btn-primary, body.si-themed .btn.primary, body.si-themed button[type="submit"] {
+  background: var(--si-ink); color: var(--khadi); border: 0; border-radius: 4px; font-family: var(--si-sans); font-weight: 600; box-shadow: none;
+}
+body.si-themed .cta-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; text-decoration: none; font-size: 15px; line-height: 1.2; }
+body.si-themed .fi-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+body.si-themed .cta-btn:hover, body.si-themed .btn-primary:hover, body.si-themed button[type="submit"]:hover { background: var(--earth-2); color: var(--khadi); }
+body.si-themed .cta-btn-secondary, body.si-themed .btn.secondary, body.si-themed .btn-secondary {
+  background: transparent; color: var(--si-ink); border: 1.5px solid var(--si-ink);
+}
+
+/* the call to action at the end of a guide: a dark card, like the homepage booking section */
+body.si-themed .article-cta, body.si-themed .cta-box, body.si-themed .hub-cta {
+  background: var(--si-ink); color: var(--khadi); border: 0; border-radius: 6px; box-shadow: none;
+}
+body.si-themed .article-cta h3, body.si-themed .cta-box h3, body.si-themed .hub-cta h3 { color: #fff; font-family: var(--si-serif); font-weight: 500; }
+body.si-themed .article-cta p, body.si-themed .cta-box p, body.si-themed .hub-cta p { color: #cfc8ba; }
+body.si-themed .article-cta .cta-btn, body.si-themed .cta-box a, body.si-themed .hub-cta .cta-btn { background: var(--khadi); color: var(--si-ink); }
+body.si-themed .article-cta .cta-btn-secondary, body.si-themed .hub-cta .cta-btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+body.si-themed .lead-capture-input, body.si-themed input[type="text"], body.si-themed input[type="email"], body.si-themed input[type="search"], body.si-themed select, body.si-themed textarea {
+  font-family: var(--si-sans); border-radius: 4px;
+}
+body.si-themed .lead-capture-input:focus, body.si-themed input:focus, body.si-themed select:focus, body.si-themed textarea:focus { outline: 3px solid var(--marigold-2); outline-offset: 1px; }
+
+/* small labels and pills */
+body.si-themed .badge, body.si-themed .pill, body.si-themed .tag { font-family: var(--si-sans); letter-spacing: 0; }
+
+.si-nav a { white-space: nowrap; }
+@media (min-width: 981px) and (max-width: 1180px) {
+  .si-nav .si-hide-t { display: none; }
+}
+@media (max-width: 980px) {
+  .si-nav .si-hide-m { display: none; }
+}
+@media (max-width: 600px) {
+  .si-wrap { padding: 0 20px; }
+  body.si-themed .insights-article, body.si-themed .insights-index { padding-top: 32px; }
+  .si-mast .si-wrap { height: 60px; }
+  .si-lockup small { display: none; }
+  .si-nav { gap: 14px; }
+  .si-nav .si-cta { font-size: 14px; padding: 9px 12px; white-space: nowrap; }
+  .si-strip { font-size: 13.5px; } .si-strip .si-wrap { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+  .si-strip .si-long, .si-strip a { display: none; } .si-strip .si-short { display: inline; }
+  body.si-themed .compliance-header, body.si-themed .tool-header, body.si-themed .scorecard-header, body.si-themed .portal-header { padding: 44px 20px 32px; }
+}
+@media (max-width: 420px) { .si-nav .si-signin { display: none; } }
+@media print { .si-strip, .si-mast { display: none !important; } }
+
+/* state pages: the figures block (scripts/write_state_figures.py) */
+body.si-themed .state-figures { margin: 0 0 36px; padding: 26px 28px 20px; background: var(--khadi-2); border: 1px solid var(--si-rule); border-top: 3px solid var(--marigold); border-radius: 6px; }
+body.si-themed .state-figures h2 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; border: 0; padding-left: 0; }
+body.si-themed .state-figures h2::before { display: none; }
+body.si-themed .state-figures .sf-lead { font-size: 18px; line-height: 1.6; color: var(--si-ink); margin: 0; }
+body.si-themed .state-figures .sf-lead b { font-weight: 700; }
+body.si-themed .state-figures .sf-k { margin: 18px 0 6px; font-size: 14px; font-weight: 700; color: var(--si-ink-2); }
+body.si-themed .sf-areas { list-style: none; margin: 8px 0 0; padding: 0; }
+body.si-themed .sf-areas li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 18px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--si-rule); font-size: 15.5px; }
+body.si-themed .sf-areas li span { color: var(--si-ink); }
+body.si-themed .sf-areas li b { font-family: var(--si-serif); font-weight: 500; font-size: 18px; color: var(--si-ink); white-space: nowrap; }
+body.si-themed .sf-areas li i { font-style: normal; font-size: 13.5px; color: var(--si-ink-3); white-space: nowrap; min-width: 9em; text-align: right; }
+body.si-themed .sf-table { width: 100%; margin: 18px 0 4px; font-size: 15px; }
+body.si-themed .sf-table caption { text-align: left; font-weight: 700; font-size: 14px; color: var(--si-ink-2); padding-bottom: 6px; }
+body.si-themed .sf-table th, body.si-themed .sf-table td { text-align: left; padding: 8px 10px 8px 0; }
+body.si-themed .sf-table td:nth-child(n+2), body.si-themed .sf-table th:nth-child(n+2) { text-align: right; }
+body.si-themed .state-figures .sf-src { margin: 16px 0 0; font-size: 13px; line-height: 1.55; color: var(--si-ink-3); }
+@media (max-width: 600px) {
+  body.si-themed .state-figures { padding: 20px 18px 16px; }
+  body.si-themed .state-figures h2 { font-size: 22px; }
+  body.si-themed .state-figures .sf-lead { font-size: 16.5px; }
+  body.si-themed .sf-areas li { grid-template-columns: minmax(0, 1fr) auto; }
+  body.si-themed .sf-areas li i { grid-column: 1 / -1; text-align: left; min-width: 0; }
+}
+
+/* ---------------------------------------------------------------- buttons on dark panels (12 Dec 2026)
+   `body.si-themed a { color: inherit }` above outranks most page button rules, so link buttons on dark
+   panels came out dark-on-dark. Checked on every page in the sitemap at desktop and phone widths. */
+body.si-themed .engage-sticky .cta-btn-secondary,
+body.si-themed .cta-box .btn.secondary,
+body.si-themed .cta-box a.cta-btn-secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+body.si-themed .engage-sticky .cta-btn-secondary:hover,
+body.si-themed .cta-box .btn.secondary:hover { background: rgba(255,255,255,.12); color: #fff; }
+body.si-themed .engage-sticky .cta-btn:not(.cta-btn-secondary) { background: var(--marigold); color: var(--si-ink); }
+body.si-themed .engage-sticky .cta-btn:not(.cta-btn-secondary):hover { background: var(--khadi); color: var(--si-ink); }
+body.si-themed a.btn-1 { color: var(--khadi); }
+body.si-themed a.btn-1:hover { color: var(--khadi); }
+body.si-themed .cta a:not([class]) { color: #fff; }
+
+/* "Look up your NGO, free" box near the top of guides and state pages (worker siteLookupHtml; site.js runs the search). */
+.si-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.si-lookup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; align-items: center; margin: 22px 0 30px; padding: 18px 20px; background: #fff; border: 1px solid var(--si-rule); border-left: 4px solid #2f6b4f; border-radius: 6px; font-family: var(--si-sans); }
+.si-lookup b { display: block; font-size: 17px; color: var(--si-ink); }
+.si-lookup span { display: block; font-size: 14px; color: var(--si-ink-2); margin-top: 2px; }
+.si-lookup-box { position: relative; }
+.si-lookup input { width: 100%; box-sizing: border-box; padding: 12px 14px; font: 15px var(--si-sans); border: 1px solid var(--si-rule); border-radius: 4px; background: #fffdf9; color: var(--si-ink); }
+.si-lookup input:focus { outline: 3px solid #e3a234; outline-offset: 1px; border-color: #2f6b4f; }
+.si-lk-list { list-style: none; margin: 6px 0 0; padding: 0; background: #fff; border: 1px solid var(--si-rule); border-radius: 4px; overflow: hidden; position: absolute; left: 0; right: 0; z-index: 20; box-shadow: 0 10px 24px rgba(27, 25, 21, .12); }
+.si-lk-list:empty { display: none; }
+.si-lk-list a { display: block; padding: 10px 14px; text-decoration: none !important; border-top: 1px solid #eee6d8; color: var(--si-ink); }
+.si-lk-list li:first-child a { border-top: 0; }
+.si-lk-list a:hover, .si-lk-list a:focus { background: #f6f1e7; outline: none; }
+.si-lk-list a b { font-size: 15px; }
+.si-lk-list a span { font-size: 13px; color: var(--si-ink-3); }
+@media (max-width: 760px) { .si-lookup { grid-template-columns: 1fr; gap: 10px; padding: 16px; } }

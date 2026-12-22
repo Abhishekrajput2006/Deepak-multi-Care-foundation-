@@ -1,0 +1,1 @@
+window.SAMPOORNA_ANALYTICS_CONFIG={"key":"phc_y5hrPj94CwJiRY7SMFaiAPaDUTnJ8NDRzJkdMe6YQPek","host":"https://eu.i.posthog.com","ui_host":"https://eu.posthog.com","ga4_id":"G-FZXQB879YH","enabled":true};window.POSTHOG_KEY="phc_y5hrPj94CwJiRY7SMFaiAPaDUTnJ8NDRzJkdMe6YQPek";window.POSTHOG_HOST="https://eu.i.posthog.com";window.GA4_MEASUREMENT_ID="G-FZXQB879YH";
